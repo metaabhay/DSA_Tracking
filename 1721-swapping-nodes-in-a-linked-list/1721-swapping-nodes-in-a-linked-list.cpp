@@ -11,34 +11,23 @@
 class Solution {
 public:
     ListNode* swapNodes(ListNode* head, int k) {
-        int cnt = 0;
+        ListNode* p1 = nullptr;
+        ListNode* p2 = nullptr;
         ListNode* temp = head;
-        int first = 0;
-        int second = 0;
-        while(temp != nullptr){
-            cnt++;
-            if(cnt==k) first = temp->val;
+        while(temp){
+            k--;
+            if(p2){
+                p2 = p2->next;
+            }
+            if(k==0){
+                p1 = temp;
+                p2 = head;
+            }
             temp = temp->next;
         }
-        temp = head;
-        int cnt2 = 0;
-        while(temp != nullptr){
-            cnt2++;
-            if(cnt2==cnt-k+1) second = temp->val;
-            temp = temp->next;
-        }
-        cnt2 = 0;
-        temp = head;
-        // int temp2 = first;
-        // first = second;
-        // second = first;
-        while(temp != nullptr){
-            cnt2++;
-            if(cnt2==k) temp->val = second;
-            if(cnt2==cnt-k+1) temp->val = first;
-            temp = temp->next;
-        }
+        swap(p1->val,p2->val);
         return head;
+        
 
 
     }
