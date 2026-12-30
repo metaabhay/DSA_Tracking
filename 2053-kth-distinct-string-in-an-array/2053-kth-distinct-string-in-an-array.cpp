@@ -5,7 +5,7 @@ public:
         for(auto it : arr){
             ans[it]++;
         }
-        if(ans.size()<k) return "";
+        //if(ans.size()<k) return "";
         for(auto it : arr){
             if(ans[it]==1){
                 k--;
